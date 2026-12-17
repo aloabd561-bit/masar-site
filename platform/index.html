@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>منصة مسار الوطنية - التعليم الثانوي والبطاقة الرقمية الذكية</title>
+    <meta name="description" content="منصة مسار الوطنية للتعليم الثانوي - رؤية المملكة 2030، والبطاقة الطلابية الرقمية والباركود المعتمد." />
+    <meta property="og:title" content="منصة مسار الوطنية - التعليم الثانوي والبطاقة الرقمية الذكية" />
+    <meta property="og:description" content="منصة مسار الوطنية للتعليم الثانوي - رؤية المملكة 2030، والبطاقة الطلابية الرقمية والباركود المعتمد." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <link rel="apple-touch-icon" href="../favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/app.5b26d5f3.css">
+    <script>
+      (function () {
+        // Only /api/tracks-chat exists (a Netlify Function). Fail other /api/ calls at
+        // once so the app's built-in browser fallbacks run immediately.
+        var nativeFetch = window.fetch.bind(window);
+        window.fetch = function (input, init) {
+          var u = typeof input === 'string' ? input : (input && input.url) || '';
+          if (u.indexOf('/api/') === 0 && u !== '/api/tracks-chat') return Promise.reject(new TypeError('no backend on this host'));
+          return nativeFetch(input, init);
+        };
+        function show(msg) {
+          var r = document.getElementById('root');
+          if (!r || r.childElementCount) return;
+          var d = document.createElement('div');
+          d.style.cssText = 'font:16px/1.7 system-ui,sans-serif;padding:24px;max-width:36rem;margin:10vh auto;color:#1e293b';
+          d.textContent = 'تعذر تشغيل الموقع. ' + msg;
+          r.appendChild(d);
+        }
+        window.addEventListener('error', function (e) { show(String(e.message || '')); });
+        window.addEventListener('unhandledrejection', function (e) { show(String((e.reason && e.reason.message) || e.reason || '')); });
+        setTimeout(function () { show('لم يكتمل تحميل المكتبات الخارجية. تأكد من اتصال الإنترنت ثم حدّث الصفحة.'); }, 15000);
+      })();
+    </script>
+    <link rel="stylesheet" href="motion.css">
+    <script type="importmap">{"imports":{"lucide-react":"https://cdn.jsdelivr.net/npm/lucide-react@0.546.0/+esm","qrcode":"https://cdn.jsdelivr.net/npm/qrcode@1.5.4/+esm","firebase/app":"https://cdn.jsdelivr.net/npm/firebase@11.10.0/app/+esm","firebase/auth":"https://cdn.jsdelivr.net/npm/firebase@11.10.0/auth/+esm"}}</script>
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-600 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="../assets/app.47bd8edf.js"></script>
+    <script src="motion.js" defer></script>
+  </body>
+</html>

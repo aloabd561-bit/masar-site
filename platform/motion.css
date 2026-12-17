@@ -1,0 +1,36 @@
+/* Motion + identity layer over the built platform. Remove the three tags in index.html to switch it off. */
+@font-face{font-family:Alexandria;src:url(../story/vendor/alexandria-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:92%;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Alexandria;src:url(../story/vendor/alexandria-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:92%}
+:root,:host{--color-slate-900:#0f2a4a;--color-slate-950:#0b2038;--font-sans:Alexandria,Cairo,sans-serif}
+body,button,input,textarea,select,#root{font-family:Alexandria,Cairo,sans-serif}
+#root .font-mono{font-family:Alexandria,"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+body,#root,#root>div{overflow-x:clip!important} /* overflow hidden was breaking the sticky header */
+@media(min-width:760px){#root header button,#root main button span{white-space:nowrap}}
+@media(max-width:759px){#root main .auto-rows-fr .truncate{white-space:normal}#root main .auto-rows-fr .line-clamp-1{-webkit-line-clamp:2}.m-on #root main .space-y-3>.justify-between:has(>div>h2){background:#e6f1ef;padding-block:6px}}
+#root header.sticky{backdrop-filter:none;background:#fff} /* the blur trapped the sign-out dialog inside the header */
+#root header .truncate{font-size:11px;letter-spacing:-.02em}
+@media(min-width:760px) and (max-width:1099px){#root header.sticky [class*="md:block"]{display:none}} /* no room for the school name beside the buttons */
+
+body.m-on{position:relative;background:#e6f1ef}
+.m-on #root{position:relative;z-index:1}
+.m-on.m-app #root>div{background:none}
+.m-on.m-login{background:#0b2038}
+.m-on.m-login #root>div{background:none}
+#m-line{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible;direction:ltr}
+#m-line path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#m-main{stroke:#10a876}.m-login #m-main{stroke:#1fd096}
+#m-faint path{stroke:#b9d6cf;transition:stroke .3s}.m-login #m-faint path{stroke:#1d4a66}
+#m-faint path.hot{stroke:#10a876}
+#m-nodes circle{fill:#0f2a4a;stroke:#fff;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s cubic-bezier(.2,1.5,.4,1),fill .25s}
+#m-nodes circle.on{transform:scale(1)}#m-nodes circle.hot{fill:#f59e0b;transform:scale(1.35)}
+.m-pulse{fill:#fff}
+#m-ring{position:fixed;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:#10a876;pointer-events:none;z-index:29;opacity:0}
+
+.m-on .animate-masar-page,.m-on [class*="animate-card-"],.m-on .animate-in{animation:none}
+.m-on .m-tilt{will-change:transform;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.m-on .m-tilt.m-live{transition:box-shadow .3s}
+.m-on .m-tilt:not(.absolute){position:relative}
+.m-on .m-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgb(16 168 118/.16),transparent 70%)}
+.m-on .m-hero::after{background:linear-gradient(105deg,transparent 30%,rgb(16 168 118/.28) 42%,rgb(219 234 245/.3) 50%,rgb(245 158 11/.22) 58%,transparent 70%) calc(var(--sx,.5)*100%) 0/260% 100%;opacity:.8}
+.m-on .m-tilt.m-live::after{opacity:1}
+.m-on .m-tilt.m-live:not(.m-hero){box-shadow:0 22px 40px -18px rgb(15 42 74/.35)}
