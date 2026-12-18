@@ -1,7 +1,7 @@
 /* Motion + identity layer over the built platform. Remove the three tags in index.html to switch it off. */
 @font-face{font-family:Alexandria;src:url(../story/vendor/alexandria-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:92%;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Alexandria;src:url(../story/vendor/alexandria-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:92%}
-:root,:host{--color-slate-900:#0f2a4a;--color-slate-950:#0b2038;--font-sans:Alexandria,Cairo,sans-serif}
+:root,:host{--color-emerald-950:#0f2a4a;/* navy and sky replace a different hue per section */--color-purple-50:#eef5fb;--color-purple-100:#dbeaf5;--color-purple-200:#c3daec;--color-purple-300:#9bc0dd;--color-purple-400:#5e8fb8;--color-purple-500:#3b6d99;--color-purple-600:#1d4a75;--color-purple-700:#17406a;--color-purple-800:#12345a;--color-purple-950:#0b2038;--color-blue-50:#eef5fb;--color-blue-100:#dbeaf5;--color-blue-200:#c3daec;--color-blue-300:#9bc0dd;--color-blue-400:#5e8fb8;--color-blue-500:#3b6d99;--color-blue-600:#1d4a75;--color-blue-700:#17406a;--color-blue-800:#12345a;--color-blue-950:#0b2038;--color-indigo-50:#eef5fb;--color-indigo-100:#dbeaf5;--color-indigo-200:#c3daec;--color-indigo-300:#9bc0dd;--color-indigo-400:#5e8fb8;--color-indigo-500:#3b6d99;--color-indigo-600:#1d4a75;--color-indigo-700:#17406a;--color-indigo-800:#12345a;--color-indigo-950:#0b2038;--color-slate-900:#0f2a4a;--color-slate-950:#0b2038;--font-sans:Alexandria,Cairo,sans-serif}
 body,button,input,textarea,select,#root{font-family:Alexandria,Cairo,sans-serif}
 #root .font-mono{font-family:Alexandria,"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
 body,#root,#root>div{overflow-x:clip!important} /* overflow hidden was breaking the sticky header */
@@ -21,7 +21,7 @@ body.m-on{position:relative;background:#e6f1ef}
 #m-main{stroke:#10a876}.m-login #m-main{stroke:#1fd096}
 #m-faint path{stroke:#b9d6cf;transition:stroke .3s}.m-login #m-faint path{stroke:#1d4a66}
 #m-faint path.hot{stroke:#10a876}
-#m-nodes circle{fill:#0f2a4a;stroke:#fff;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s cubic-bezier(.2,1.5,.4,1),fill .25s}
+#m-nodes circle{fill:#0f2a4a;stroke:#fff;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s cubic-bezier(.16,1,.3,1),fill .25s}
 #m-nodes circle.on{transform:scale(1)}#m-nodes circle.hot{fill:#f59e0b;transform:scale(1.35)}
 .m-pulse{fill:#fff}
 #m-ring{position:fixed;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:#10a876;pointer-events:none;z-index:29;opacity:0}
@@ -31,6 +31,66 @@ body.m-on{position:relative;background:#e6f1ef}
 .m-on .m-tilt.m-live{transition:box-shadow .3s}
 .m-on .m-tilt:not(.absolute){position:relative}
 .m-on .m-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgb(16 168 118/.16),transparent 70%)}
-.m-on .m-hero::after{background:linear-gradient(105deg,transparent 30%,rgb(16 168 118/.28) 42%,rgb(219 234 245/.3) 50%,rgb(245 158 11/.22) 58%,transparent 70%) calc(var(--sx,.5)*100%) 0/260% 100%;opacity:.8}
+.m-on .m-hero::after{background:linear-gradient(105deg,transparent 38%,rgb(219 234 245/.16) 50%,transparent 62%) calc(var(--sx,.5)*100%) 0/260% 100%}
 .m-on .m-tilt.m-live::after{opacity:1}
 .m-on .m-tilt.m-live:not(.m-hero){box-shadow:0 22px 40px -18px rgb(15 42 74/.35)}
+
+/* ---------- header: one main action, the rest quiet ---------- */
+#root header.sticky [class*="md:block"]{display:none}
+#root header.sticky button[class*="bg-emerald-600"]{background:#0c7a56}
+#root header.sticky button[class*="bg-slate-900"]{background:none;color:#3d5570;box-shadow:none}
+#root header.sticky button[class*="bg-slate-900"]:hover{background:#fdecef;color:#a3123a}
+
+/* ---------- home: the route, with a station for every service ---------- */
+#root main .m-hero.max-w-md{max-width:none;background:#0f2a4a;border:0;box-shadow:none}
+#root main .m-hero>.opacity-10{display:none}
+#root main .m-hero h1{font-size:clamp(1.6rem,4.4vw,2.6rem);font-weight:800;line-height:1.25;letter-spacing:-.02em;margin:0 0 10px}
+#root main .m-stats,#root main .m-route,#root main .space-y-3.max-w-2xl{max-width:none}
+#root main .m-stats{background:#fff;border-radius:20px;gap:0;overflow:hidden;grid-auto-rows:auto}
+#root main .m-stats>div{min-height:0;border:0;border-radius:0;box-shadow:none;background:none;align-items:flex-start;text-align:start;padding:20px 22px;transform:none}
+#root main .m-stats>div>div:first-child{display:none}
+#root main .m-stats>div>div{align-items:flex-start;margin:0 0 6px}
+#root main .m-stats>div .line-clamp-1{font-size:13px;font-weight:500;color:#4a6079;-webkit-line-clamp:2}
+#root main .m-stats>div .tabular-nums{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;line-height:1.15;letter-spacing:-.03em}
+#root main .m-stats>div .tabular-nums span{font-size:.45em;color:#5d7288}
+#root main .m-stats>div>span{background:none;padding:0;font-size:12.5px;font-weight:600;white-space:normal}
+#root main .m-stats>div:hover{background:#f2f8f6}
+#root main .m-route{grid-template-columns:1fr;grid-auto-rows:auto;gap:0;background:#fff;border-radius:20px;overflow:hidden}
+#root main .m-route>div{flex-direction:row;min-height:0;gap:16px;padding:16px 22px;border:0;border-radius:0;box-shadow:none;background:none;text-align:start;transform:none}
+#root main .m-route>div+div{border-top:1px solid #e3edf0}
+#root main .m-route>div>div:first-child{background:#e6f1ef;border:0;color:#0f2a4a;box-shadow:none;border-radius:14px}
+#root main .m-route>div>div:first-child svg{color:inherit}
+#root main .m-route>div>div:nth-child(2){flex:1;width:auto;margin:0;align-items:flex-start}
+#root main .m-route h3{font-size:16px;font-weight:700;margin:0 0 2px;color:#0f2a4a}
+#root main .m-route p{font-size:13px;color:#4a6079}
+#root main .m-route>div>span{font-size:12.5px;font-weight:600;background:none;padding:0}
+#root main .m-route>div:hover{background:#f2f8f6}
+#root main .m-route>div:hover>div:first-child{background:#0f2a4a;color:#fff}
+#root main .space-y-3>.justify-between>div>span.rounded-full{display:none}
+#root main .space-y-3>.justify-between h2{font-size:20px;font-weight:800}
+@media(min-width:760px){
+#root main .m-hero.max-w-md{padding:30px 32px}
+#root main .m-hero>.flex-col{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:24px;text-align:start}
+#root main .m-hero>.flex-col>div:first-child{margin:0}
+#root main .m-hero>.flex-col>h1{flex:1;margin:0}
+#root main .m-hero>.flex-col>div:last-child{flex-basis:100%;justify-content:flex-start;margin-top:18px}
+#root main .m-hero>button{right:auto;left:24px;top:24px}
+#root main .m-stats{grid-template-columns:repeat(4,1fr)}
+#root main .m-stats>div+div{border-inline-start:1px solid #e3edf0}
+}
+@media(max-width:759px){
+#root main .m-stats>div{padding:16px}
+#root main .m-stats>div:nth-child(even){border-inline-start:1px solid #e3edf0}
+#root main .m-stats>div:nth-child(n+3){border-top:1px solid #e3edf0}
+#root main .m-route>div{padding:14px 16px;gap:12px}
+#root main .m-route>div>span{max-width:34%;text-align:end;white-space:normal;font-size:12px}
+}
+#root main .m-hero .absolute.-bottom-2{display:none} /* the chip below already says it */
+#root main .m-stats>div>span{overflow:visible;font-size:12px}
+.m-login [class~="bg-white/95"]{background:#fff}
+/* red means an alert, so it is not the colour of the homework tab */
+body[data-view^="exams"] #root main{--color-rose-50:#eef5fb;--color-rose-100:#dbeaf5;--color-rose-200:#c3daec;--color-rose-300:#9bc0dd;--color-rose-400:#5e8fb8;--color-rose-500:#3b6d99;--color-rose-600:#1d4a75;--color-rose-700:#17406a;--color-rose-800:#12345a;--color-rose-900:#0f2a4a;--color-rose-950:#0b2038;}
+#root .lucide-sparkles{display:none}
+#root main .m-route>div>span{overflow:visible}
+body.m-still,.m-still #root>div:has(main){background:#e6f1ef}
+.m-still *{animation:none!important}

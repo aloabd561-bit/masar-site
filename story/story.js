@@ -279,7 +279,23 @@
     if (cur !== frame.cur) { frame.cur = cur; $$('.metro button').forEach((b, n) => n === cur ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); }
   }
 
-  const goTo = n => scrollTo({ top: story.offsetTop + labels[n] / DURATION * (story.offsetHeight - H), behavior: 'smooth' });
+  const now = () => (scrollY - story.offsetTop) / (story.offsetHeight - H) * DURATION;
+  let ride;
+  const rideTo = time => {
+    ride?.kill(); const pos = { y: scrollY };
+    ride = gsap.to(pos, { y: story.offsetTop + time / DURATION * (story.offsetHeight - H), duration: clampNum(.9, 3.2, Math.abs(time - now()) * .55), ease: 'power1.inOut', onUpdate: () => scrollTo({ top: pos.y, behavior: 'instant' }) });
+    ride.goal = time;
+  };
+  const clampNum = gsap.utils.clamp, goTo = n => rideTo(labels[n]);
+  // Presenting: a clicker or the keyboard rides to the next stop. Touching the wheel or screen gives the scroll back.
+  ['wheel', 'touchstart'].forEach(e => addEventListener(e, () => ride?.kill(), { passive: true }));
+  addEventListener('keydown', e => {
+    const dir = { PageDown: 1, ArrowLeft: 1, ArrowDown: 1, PageUp: -1, ArrowRight: -1, ArrowUp: -1 }[e.key];
+    if (!dir || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    const stops = [0, 2.9, 6, 10.6, 14.9, 18.4, DURATION], from = ride?.isActive() ? ride.goal : now();
+    const next = dir > 0 ? stops.find(x => x > from + .15) : stops.findLast(x => x < from - .15);
+    e.preventDefault(); if (next !== undefined) rideTo(next);
+  });
   panels.forEach((p, n) => { const b = document.createElement('button'); b.type = 'button'; b.title = p.dataset.name; b.setAttribute('aria-label', p.dataset.name); b.onclick = () => goTo(n); $('.metro').append(b); });
 
   // Choosing another track re-routes the whole line and replays the request.

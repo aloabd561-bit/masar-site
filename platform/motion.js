@@ -1,6 +1,17 @@
 (() => {
   'use strict';
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches || !Element.prototype.animate) return;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches || !Element.prototype.animate) {
+    // Same design, no movement: a projector PC with Windows animations off must not fall back to the old look.
+    const dressStill = () => {
+      const g = document.querySelectorAll('main .grid.auto-rows-fr'), h = document.querySelector('main .max-w-md.bg-gradient-to-br');
+      document.body.dataset.view = location.hash.slice(1);
+      if (!h || g.length < 2) return;
+      h.classList.add('m-hero'); g[0].classList.add('m-stats'); g[1].classList.add('m-route');
+    };
+    document.body.classList.add('m-still');
+    new MutationObserver(dressStill).observe(document.querySelector('#root'), { childList: true, subtree: true });
+    return dressStill();
+  }
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const NS = 'http://www.w3.org/2000/svg', root = $('#root'), body = document.body, OUT = 'cubic-bezier(.16,1,.3,1)';
   const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.append(e); return e; };
@@ -45,24 +56,16 @@
     const branch = (d, card) => { const p = el('path', { d, 'stroke-width': T * .55, pathLength: 1, 'stroke-dasharray': '1 2', 'stroke-dashoffset': 1 }, faint); p.card = card; return p; };
 
     if (mode === 'login') {
-      T = small ? 6 : 12; const card = $('form')?.closest('.rounded-3xl') || $('form'), c = box(card), y = c.t + c.h * .42, sx = c.l - W * .07;
+      T = small ? 6 : 12; const card = $('form')?.closest('.rounded-3xl') || $('form'); if (!card) return; const c = box(card), y = c.t + c.h * .42, sx = c.l - W * .07;
       pts = [[W + 20, c.b + 60], [c.r + (W - c.r) * .45, c.b + 60], [c.r + (W - c.r) * .45, y], [sx, y], [-20, y]];
       if (small) pts = [[W + 20, c.t - 11], [7, c.t - 11], [7, c.b + 10], [W + 20, c.b + 10]];
       else [-.34, -.17, .17, .34].forEach(o => { const ty = y + o * innerHeight; branch(`M${sx} ${y}C${sx * .55} ${y} ${sx * .6} ${ty} ${sx * .3} ${ty}L-20 ${ty}`); marks.push([sx * .3, ty, null, sx]); });
       if (!small) marks.push([sx * .3, y]);
-    } else if (mode === 'home') {
-      const c = box(hero()), gs = grids(), rows = gs.flatMap(g => { const k = [...g.children], out = []; for (let i = 0; i < k.length; i += 2) out.push(k.slice(i, i + 2)); return out; });
-      const first = rows[0].map(box), gx = (Math.max(...first.map(b => b.l)) + Math.min(...first.map(b => b.r))) / 2, last = box(rows[rows.length - 1][0]);
-      pts = [[W + 20, c.cy], [gx, c.cy], [gx, last.b + 14], [-20, last.b + 14]];
-      rows.forEach(r => {
-        const y = box(r[0]).cy; marks.push([gx, y, r]);
-        if (!small) r.forEach(card => { const b = box(card), right = b.cx > gx, e = right ? b.r : b.l, off = right ? W + 20 : -20, m = e + (off - e) * .5, dy = (marks.length % 2 ? -1 : 1) * 46; branch(`M${e} ${b.cy}C${m} ${b.cy} ${m} ${b.cy + dy} ${off} ${b.cy + dy}`, card); });
-      });
     } else if (page) {
       const shell = page.firstElementChild || page, b = box(shell), x = small ? W - 5 : Math.min(b.r + 34, W - 16), y0 = b.t + 30;
       pts = [[W + 20, y0], [x, y0], [x, b.b + 16], [-20, b.b + 16]];
       if (small) pts = [[x, b.t - 10], [x, b.b]];
-      const items = $$('.masar-card-hover', page), list = (items.length > 2 ? items : [...shell.children]).filter(e => e.offsetHeight > 40 && !e.closest('.hidden'));
+      const items = mode === 'home' ? [hero(), grids()[0], ...grids()[1].children] : $$('.masar-card-hover', page), list = (items.length > 2 ? items : [...shell.children]).filter(e => e.offsetHeight > 40 && !e.closest('.hidden'));
       let prev = -99; list.forEach(e => { const q = box(e); if (q.cy - prev < 40 || q.cy > b.b - 24) return; prev = q.cy; marks.push([x, q.cy, [e]]); if (!small) branch(`M${x} ${q.cy}L${q.r - 4} ${q.cy}`, e); });
     } else { main.removeAttribute('d'); total = 0; return; }
 
@@ -95,7 +98,8 @@
     let i = 0; es.forEach(e => {
       if (!e.isIntersecting) return; io.unobserve(e.target);
       const r = e.boundingClientRect, side = r.left + r.width / 2 > innerWidth / 2 ? 1 : -1, wide = r.width > innerWidth * .6;
-      e.target.animate([{ opacity: 0, transform: `perspective(900px) translate3d(${wide ? 0 : -side * 34}px,46px,0) rotateX(-16deg) rotateY(${wide ? 0 : side * 22}deg)` }, { opacity: 1, transform: 'none' }], { duration: 760, delay: 120 + i++ * 60, easing: OUT, fill: 'backwards' });
+      const a = e.target.animate([{ opacity: wide ? .4 : 0, transform: `perspective(900px) translate3d(${wide ? 0 : -side * 34}px,${wide ? 22 : 46}px,0) rotateX(${wide ? -6 : -16}deg) rotateY(${wide ? 0 : side * 22}deg)` }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 40 + Math.min(i++, 5) * 50, easing: OUT, fill: 'backwards' });
+      setTimeout(() => a.finish(), 1100); // content must never wait on an animation clock that has stalled
     });
   });
 
@@ -109,9 +113,11 @@
   }
 
   function dress() {
-    const h = hero(); if (h) h.classList.add('m-tilt', 'm-hero');
-    $$('main .masar-card-hover').forEach(c => c.classList.add('m-tilt'));
-    const items = mode === 'home' ? grids().flatMap(g => [...g.children]) : page ? ($$('.masar-card-hover', page).length > 2 ? $$('.masar-card-hover', page) : [...(page.firstElementChild || page).children].slice(1)) : [];
+    const h = hero(), home = mode === 'home' ? grids() : [];
+    if (h) h.classList.add('m-tilt', 'm-hero');
+    if (home.length) { home[0].classList.add('m-stats'); home[1].classList.add('m-route'); }
+    $$('main .masar-card-hover').forEach(c => c.classList.add(home.length ? 'm-row' : 'm-tilt'));
+    const items = home.length ? [home[0], ...home[1].children] : page ? ($$('.masar-card-hover', page).length > 2 ? $$('.masar-card-hover', page) : [...(page.firstElementChild || page).children].slice(1)) : [];
     items.forEach(i => { if (!i.mSeen) { i.mSeen = 1; io.observe(i); } });
     if (page) count(page);
   }
@@ -120,10 +126,10 @@
   function scan() {
     queued = false;
     const p = $('main .animate-masar-page'), login = !p && $('#root form button[type=submit]');
-    const next = login ? 'login' : p ? (hero() && grids().length ? 'home' : 'section') : '', view = p && p.firstElementChild, key = next + (view ? location.hash : '');
+    const next = login ? 'login' : p ? (hero() && grids().length > 1 ? 'home' : 'section') : '', view = p && p.firstElementChild, key = next + (view ? location.hash : '');
     const changed = key !== scan.key;
-    mode = next; body.classList.toggle('m-login', mode === 'login'); body.classList.toggle('m-app', !!p);
-    if (changed) { scan.key = key; drawn = 0; page = p; if (p) enter(p); else if (login) { const c = login.closest('.rounded-3xl'); c && c.animate([{ opacity: 0, transform: 'perspective(1100px) translateY(70px) rotateX(-24deg)' }, { opacity: 1, transform: 'none' }], { duration: 1000, easing: OUT }); c && c.classList.add('m-tilt'); } }
+    mode = next; body.dataset.view = location.hash.slice(1); body.classList.toggle('m-login', mode === 'login'); body.classList.toggle('m-app', !!p);
+    if (changed) { scan.key = key; drawn = 0; page = p; if (p) enter(p); else if (login) { const c = login.closest('.rounded-3xl'); const a = c && c.animate([{ opacity: 0, transform: 'perspective(1100px) translateY(70px) rotateX(-24deg)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: OUT }); a && setTimeout(() => a.finish(), 1300); c && c.classList.add('m-tilt'); } }
     page = p; dress(); layout(changed);
   }
   new MutationObserver(ms => {
@@ -143,9 +149,9 @@
   const hot = (c, on) => { nodes.forEach(n => n.c.cards.includes(c) && n.c.classList.toggle('hot', on)); $$('path', faint).forEach(p => p.card === c && p.classList.toggle('hot', on)); };
   addEventListener('pointermove', e => {
     if (e.pointerType === 'touch') return;
-    const c = e.target.closest && e.target.closest('.m-tilt');
+    const c = e.target.closest && e.target.closest('.m-tilt,.m-row');
     if (c !== live) { drop(); if (c) { live = c; c.classList.add('m-live'); hot(c, true); } }
-    if (!live) return;
+    if (!live || live.classList.contains('m-row')) return;
     const r = live.getBoundingClientRect(), x = clamp(0, 1, (e.clientX - r.left) / r.width), y = clamp(0, 1, (e.clientY - r.top) / r.height), k = live.classList.contains('m-hero') ? 22 : Math.min(14, 4200 / r.width);
     live.style.setProperty('--mx', x * 100 + '%'); live.style.setProperty('--my', y * 100 + '%'); live.style.setProperty('--sx', 1 - x);
     live.style.transform = `perspective(900px) rotateX(${(.5 - y) * k * .8}deg) rotateY(${(x - .5) * k}deg) translateZ(14px)`;
