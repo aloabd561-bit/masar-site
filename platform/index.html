@@ -29,7 +29,7 @@
         window.fetch = function (input, init) {
           var u = typeof input === 'string' ? input : (input && input.url) || '';
           if (u.indexOf('/api/') === 0 && u !== CHAT) return Promise.reject(new TypeError('no backend on this host'));
-          if (u === CHAT && onPages) input = 'https://6b26e58055e05e8a038c21ed--masar-the-elite.netlify.app' + CHAT;
+          if (u === CHAT && onPages) input = 'https://6b26ea3492fa5f54a74526c5--masar-the-elite.netlify.app' + CHAT;
           return nativeFetch(input, init);
         };
         function show(msg) {
@@ -50,7 +50,7 @@
   </head>
   <body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-600 selection:text-white">
     <div id="root"></div>
-    <script type="module" src="../assets/masar-app.js?v=416a5ee5"></script>
+    <script type="module" src="../assets/masar-app.js?v=9791cf4f"></script>
     <script src="motion.js?v=3" defer></script>
   </body>
 </html>

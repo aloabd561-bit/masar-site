@@ -14,7 +14,7 @@
 // The moving track needs WebGL. Without it, or with animations off, the same scenes show as still pictures.
 (function(){try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&document.createElement('canvas').getContext('webgl2'))document.documentElement.classList.add('live')}catch(e){}})();
 </script>
-<link rel="stylesheet" href="story/story.css?v=3">
+<link rel="stylesheet" href="story/story.css?v=4">
 <link rel="prefetch" as="image" type="image/webp" href="story/still/d7.webp" media="(min-width:760px)">
 <link rel="prefetch" as="image" type="image/webp" href="story/still/m7.webp" media="(max-width:759px)">
 </head>
@@ -67,7 +67,7 @@
       <p>اعرف شروط كل مسار قبل الاختيار. اضغط على أي حارة وجرّب:</p>
       <div class="lanes" role="group" aria-label="اختر المسار">
         <button type="button" aria-label="الصحة والحياة">1</button><button type="button" aria-label="علوم الحاسب والهندسة" aria-pressed="true">2</button><button type="button" aria-label="إدارة الأعمال">3</button><button type="button" aria-label="الشرعي والإنساني">4</button><button type="button" aria-label="المسار العام">5</button>
-        <p aria-live="polite"><b id="laneName">علوم الحاسب والهندسة</b> المعدل المطلوب <span id="laneGpa">90%</span></p>
+        <p aria-live="polite"><b id="laneName">علوم الحاسب والهندسة</b> شرط القبول: <span id="laneReq">النجاح في الرياضيات والفيزياء والتقنية الرقمية</span></p>
       </div>
     </div>
   </div></section>
@@ -105,6 +105,6 @@
 </div></div>
 </main>
 <script src="story/vendor/gsap.min.js" defer></script>
-<script src="story/story.js?v=3" defer></script>
+<script src="story/story.js?v=4" defer></script>
 </body>
 </html>

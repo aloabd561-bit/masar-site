@@ -36,7 +36,7 @@ h1,h2{font-weight:900;line-height:1.28;text-wrap:balance;letter-spacing:-.01em}
 .lanes button:last-of-type{border-inline-end:3px solid #fff}
 .lanes button[aria-pressed=true]{background:#fff;color:var(--ink)}
 @media(hover:hover){.lanes button:not([aria-pressed=true]):hover{background:var(--ink)}.enter:hover{background:#1b4373}.go:hover{background:#ffd36b}}
-.copy .lanes p{margin-inline-start:18px;font-size:1.02rem;line-height:1.5}.lanes b{display:block;font-weight:800}
+.copy .lanes p{flex-basis:100%;margin-top:12px;min-height:4.5em;font-size:1.02rem;line-height:1.5}.lanes b{display:block;font-weight:800}
 .lanes span{font-weight:800}
 
 .go{display:inline-flex;align-items:center;min-height:58px;padding:0 34px;margin:20px 0 18px;background:var(--sun);color:var(--ink);font-weight:800;font-size:1.2rem;text-decoration:none;border-radius:8px;transition:background .2s}
@@ -81,7 +81,7 @@ h1,h2{font-weight:900;line-height:1.28;text-wrap:balance;letter-spacing:-.01em}
   .s0{--still:url(still/m0.webp)}.s1{--still:url(still/m1.webp)}.s2{--still:url(still/m2.webp)}.s3{--still:url(still/m3.webp)}.s4{--still:url(still/m4.webp)}.s5{--still:url(still/m5.webp)}.s6{--still:url(still/m6.webp)}.s7{--still:url(still/m7.webp)}
   .live .stage{background-image:url(still/m0.webp)}
   .copy h1,.copy h2{font-size:clamp(1.7rem,7.6vw,3rem)}.start{justify-self:start;margin-top:8px}
-  .lanes button{width:48px;height:50px}.copy .lanes p{margin:10px 0 0;flex-basis:100%}
+  .lanes button{width:48px;height:50px}.copy .lanes p{min-height:6em}
   .s7 .copy{width:calc(var(--fw,60vw)*.94);height:auto;top:calc(50% - var(--fh,80vh)*.4);bottom:auto;gap:18px;text-align:center}
   .s7 .copy h2{font-size:1.55rem}.s7 .copy p{font-size:.95rem}.s7 .copy .team{font-size:.86rem}.s7 .copy .legal{font-size:.8rem}
   .s7 .go{min-height:52px;font-size:1.05rem;margin:14px 0}
