@@ -21,11 +21,15 @@
     <script>
       (function () {
         // Only /api/tracks-chat exists (a Netlify Function). Fail other /api/ calls at
-        // once so the app's built-in browser fallbacks run immediately.
+        // once so the app's built-in browser fallbacks run immediately. GitHub Pages cannot
+        // run functions, so there the assistant asks the copy of the function on Netlify.
+        var CHAT = '/api/tracks-chat';
+        var onPages = /\.github\.io$/.test(location.hostname);
         var nativeFetch = window.fetch.bind(window);
         window.fetch = function (input, init) {
           var u = typeof input === 'string' ? input : (input && input.url) || '';
-          if (u.indexOf('/api/') === 0 && u !== '/api/tracks-chat') return Promise.reject(new TypeError('no backend on this host'));
+          if (u.indexOf('/api/') === 0 && u !== CHAT) return Promise.reject(new TypeError('no backend on this host'));
+          if (u === CHAT && onPages) input = 'https://6b26dffe6fe25720c383dbf8--masar-the-elite.netlify.app' + CHAT;
           return nativeFetch(input, init);
         };
         function show(msg) {
