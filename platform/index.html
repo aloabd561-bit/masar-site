@@ -29,7 +29,7 @@
         window.fetch = function (input, init) {
           var u = typeof input === 'string' ? input : (input && input.url) || '';
           if (u.indexOf('/api/') === 0 && u !== CHAT) return Promise.reject(new TypeError('no backend on this host'));
-          if (u === CHAT && onPages) input = 'https://6b26dffe6fe25720c383dbf8--masar-the-elite.netlify.app' + CHAT;
+          if (u === CHAT && onPages) input = 'https://6b26e58055e05e8a038c21ed--masar-the-elite.netlify.app' + CHAT;
           return nativeFetch(input, init);
         };
         function show(msg) {
