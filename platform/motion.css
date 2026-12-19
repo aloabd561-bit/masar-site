@@ -1,96 +1,131 @@
-/* Motion + identity layer over the built platform. Remove the three tags in index.html to switch it off. */
+/* Identity + motion layer over the built platform: the same running track as the story page.
+   Remove the two tags in index.html to switch it off. */
+@font-face{font-family:Kufam;src:url(../story/vendor/kufam-arabic-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;size-adjust:94%;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Kufam;src:url(../story/vendor/kufam-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;size-adjust:94%;unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
 @font-face{font-family:Alexandria;src:url(../story/vendor/alexandria-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:92%;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Alexandria;src:url(../story/vendor/alexandria-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:92%}
-:root,:host{--color-emerald-950:#0f2a4a;/* navy and sky replace a different hue per section */--color-purple-50:#eef5fb;--color-purple-100:#dbeaf5;--color-purple-200:#c3daec;--color-purple-300:#9bc0dd;--color-purple-400:#5e8fb8;--color-purple-500:#3b6d99;--color-purple-600:#1d4a75;--color-purple-700:#17406a;--color-purple-800:#12345a;--color-purple-950:#0b2038;--color-blue-50:#eef5fb;--color-blue-100:#dbeaf5;--color-blue-200:#c3daec;--color-blue-300:#9bc0dd;--color-blue-400:#5e8fb8;--color-blue-500:#3b6d99;--color-blue-600:#1d4a75;--color-blue-700:#17406a;--color-blue-800:#12345a;--color-blue-950:#0b2038;--color-indigo-50:#eef5fb;--color-indigo-100:#dbeaf5;--color-indigo-200:#c3daec;--color-indigo-300:#9bc0dd;--color-indigo-400:#5e8fb8;--color-indigo-500:#3b6d99;--color-indigo-600:#1d4a75;--color-indigo-700:#17406a;--color-indigo-800:#12345a;--color-indigo-950:#0b2038;--color-slate-900:#0f2a4a;--color-slate-950:#0b2038;--font-sans:Alexandria,Cairo,sans-serif}
+:root,:host{--ink:#0f2a4a;--track:#1466b8;--edge:#0d4a8c;--grass:#116b4a;--sand:#eed6ab;--sun:#ffc233;--out:cubic-bezier(.16,1,.3,1);
+--color-slate-900:#0f2a4a;--color-slate-950:#0b2038;--radius-md:4px;--radius-lg:6px;--radius-xl:8px;--radius-2xl:8px;--radius-3xl:10px;--font-sans:Alexandria,Cairo,sans-serif;
+--color-purple-50:#eaf3fc;--color-purple-100:#d5e7f8;--color-purple-200:#b3d2f0;--color-purple-300:#83b5e4;--color-purple-400:#4a8fd2;--color-purple-500:#2676c2;--color-purple-600:#1466b8;--color-purple-700:#0f559c;--color-purple-800:#0d4a8c;--color-purple-900:#0f2a4a;--color-purple-950:#0b2038;--color-blue-50:#eaf3fc;--color-blue-100:#d5e7f8;--color-blue-200:#b3d2f0;--color-blue-300:#83b5e4;--color-blue-400:#4a8fd2;--color-blue-500:#2676c2;--color-blue-600:#1466b8;--color-blue-700:#0f559c;--color-blue-800:#0d4a8c;--color-blue-900:#0f2a4a;--color-blue-950:#0b2038;--color-indigo-50:#eaf3fc;--color-indigo-100:#d5e7f8;--color-indigo-200:#b3d2f0;--color-indigo-300:#83b5e4;--color-indigo-400:#4a8fd2;--color-indigo-500:#2676c2;--color-indigo-600:#1466b8;--color-indigo-700:#0f559c;--color-indigo-800:#0d4a8c;--color-indigo-900:#0f2a4a;--color-indigo-950:#0b2038;--color-sky-50:#eaf3fc;--color-sky-100:#d5e7f8;--color-sky-200:#b3d2f0;--color-sky-300:#83b5e4;--color-sky-400:#4a8fd2;--color-sky-500:#2676c2;--color-sky-600:#1466b8;--color-sky-700:#0f559c;--color-sky-800:#0d4a8c;--color-sky-900:#0f2a4a;--color-sky-950:#0b2038;--color-violet-50:#eaf3fc;--color-violet-100:#d5e7f8;--color-violet-200:#b3d2f0;--color-violet-300:#83b5e4;--color-violet-400:#4a8fd2;--color-violet-500:#2676c2;--color-violet-600:#1466b8;--color-violet-700:#0f559c;--color-violet-800:#0d4a8c;--color-violet-900:#0f2a4a;--color-violet-950:#0b2038;--color-cyan-50:#eaf3fc;--color-cyan-100:#d5e7f8;--color-cyan-200:#b3d2f0;--color-cyan-300:#83b5e4;--color-cyan-400:#4a8fd2;--color-cyan-500:#2676c2;--color-cyan-600:#1466b8;--color-cyan-700:#0f559c;--color-cyan-800:#0d4a8c;--color-cyan-900:#0f2a4a;--color-cyan-950:#0b2038;--color-emerald-50:#e6f5ee;--color-teal-50:#e6f5ee;--color-emerald-100:#cdebdd;--color-teal-100:#cdebdd;--color-emerald-200:#a3d9c0;--color-teal-200:#a3d9c0;--color-emerald-300:#6cc29c;--color-teal-300:#6cc29c;--color-emerald-400:#2ea878;--color-teal-400:#2ea878;--color-emerald-500:#12906a;--color-teal-500:#12906a;--color-emerald-600:#0d7a56;--color-teal-600:#0d7a56;--color-emerald-700:#0b6848;--color-teal-700:#0b6848;--color-emerald-800:#0a553c;--color-teal-800:#0a553c;--color-emerald-900:#0f3d30;--color-teal-900:#0f3d30;--color-emerald-950:#0f2a4a;--color-teal-950:#0f2a4a;--color-amber-50:#fff6dd;--color-amber-100:#ffeab3;--color-amber-200:#ffdb80;--color-amber-300:#ffce57;--color-amber-400:#ffc233;--color-amber-500:#f0ab0f;}
 body,button,input,textarea,select,#root{font-family:Alexandria,Cairo,sans-serif}
-#root .font-mono{font-family:Alexandria,"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+#root :is(h1,h2,h3),#root .tabular-nums,#root .font-mono,#root button.bg-emerald-600,#root button[type=submit]{font-family:Kufam,Alexandria,sans-serif;font-variant-ligatures:no-common-ligatures no-contextual;font-variant-numeric:tabular-nums}
+#root h1,#root h2{font-weight:900}#root h3{font-weight:800}
+::selection{background:var(--sun);color:var(--ink)}
+#root :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* ---------- ground ---------- */
 body,#root,#root>div{overflow-x:clip!important} /* overflow hidden was breaking the sticky header */
-@media(min-width:760px){#root header button,#root main button span{white-space:nowrap}}
-@media(max-width:759px){#root main .auto-rows-fr .truncate{white-space:normal}#root main .auto-rows-fr .line-clamp-1{-webkit-line-clamp:2}.m-on #root main .space-y-3>.justify-between:has(>div>h2){background:#e6f1ef;padding-block:6px}}
-#root header.sticky{backdrop-filter:none;background:#fff} /* the blur trapped the sign-out dialog inside the header */
-#root header .truncate{font-size:11px;letter-spacing:-.02em}
-@media(min-width:760px) and (max-width:1099px){#root header.sticky [class*="md:block"]{display:none}} /* no room for the school name beside the buttons */
-
-body.m-on{position:relative;background:#e6f1ef}
-.m-on #root{position:relative;z-index:1}
-.m-on.m-app #root>div{background:none}
-.m-on.m-login{background:#0b2038}
-.m-on.m-login #root>div{background:none}
-#m-line{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible;direction:ltr}
-#m-line path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-#m-main{stroke:#10a876}.m-login #m-main{stroke:#1fd096}
-#m-faint path{stroke:#b9d6cf;transition:stroke .3s}.m-login #m-faint path{stroke:#1d4a66}
-#m-faint path.hot{stroke:#10a876}
-#m-nodes circle{fill:#0f2a4a;stroke:#fff;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s cubic-bezier(.16,1,.3,1),fill .25s}
-#m-nodes circle.on{transform:scale(1)}#m-nodes circle.hot{fill:#f59e0b;transform:scale(1.35)}
-.m-pulse{fill:#fff}
-#m-ring{position:fixed;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:#10a876;pointer-events:none;z-index:29;opacity:0}
-
-.m-on .animate-masar-page,.m-on [class*="animate-card-"],.m-on .animate-in{animation:none}
-.m-on .m-tilt{will-change:transform;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
-.m-on .m-tilt.m-live{transition:box-shadow .3s}
-.m-on .m-tilt:not(.absolute){position:relative}
-.m-on .m-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgb(16 168 118/.16),transparent 70%)}
-.m-on .m-hero::after{background:linear-gradient(105deg,transparent 38%,rgb(219 234 245/.16) 50%,transparent 62%) calc(var(--sx,.5)*100%) 0/260% 100%}
-.m-on .m-tilt.m-live::after{opacity:1}
-.m-on .m-tilt.m-live:not(.m-hero){box-shadow:0 22px 40px -18px rgb(15 42 74/.35)}
-
-/* ---------- header: one main action, the rest quiet ---------- */
-#root header.sticky [class*="md:block"]{display:none}
-#root header.sticky button[class*="bg-emerald-600"]{background:#0c7a56}
-#root header.sticky button[class*="bg-slate-900"]{background:none;color:#3d5570;box-shadow:none}
-#root header.sticky button[class*="bg-slate-900"]:hover{background:#fdecef;color:#a3123a}
-
-/* ---------- home: the route, with a station for every service ---------- */
-#root main .m-hero.max-w-md{max-width:none;background:#0f2a4a;border:0;box-shadow:none}
-#root main .m-hero>.opacity-10{display:none}
-#root main .m-hero h1{font-size:clamp(1.6rem,4.4vw,2.6rem);font-weight:800;line-height:1.25;letter-spacing:-.02em;margin:0 0 10px}
-#root main .m-stats,#root main .m-route,#root main .space-y-3.max-w-2xl{max-width:none}
-#root main .m-stats{background:#fff;border-radius:20px;gap:0;overflow:hidden;grid-auto-rows:auto}
-#root main .m-stats>div{min-height:0;border:0;border-radius:0;box-shadow:none;background:none;align-items:flex-start;text-align:start;padding:20px 22px;transform:none}
-#root main .m-stats>div>div:first-child{display:none}
-#root main .m-stats>div>div{align-items:flex-start;margin:0 0 6px}
-#root main .m-stats>div .line-clamp-1{font-size:13px;font-weight:500;color:#4a6079;-webkit-line-clamp:2}
-#root main .m-stats>div .tabular-nums{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;line-height:1.15;letter-spacing:-.03em}
-#root main .m-stats>div .tabular-nums span{font-size:.45em;color:#5d7288}
-#root main .m-stats>div>span{background:none;padding:0;font-size:12.5px;font-weight:600;white-space:normal}
-#root main .m-stats>div:hover{background:#f2f8f6}
-#root main .m-route{grid-template-columns:1fr;grid-auto-rows:auto;gap:0;background:#fff;border-radius:20px;overflow:hidden}
-#root main .m-route>div{flex-direction:row;min-height:0;gap:16px;padding:16px 22px;border:0;border-radius:0;box-shadow:none;background:none;text-align:start;transform:none}
-#root main .m-route>div+div{border-top:1px solid #e3edf0}
-#root main .m-route>div>div:first-child{background:#e6f1ef;border:0;color:#0f2a4a;box-shadow:none;border-radius:14px}
-#root main .m-route>div>div:first-child svg{color:inherit}
-#root main .m-route>div>div:nth-child(2){flex:1;width:auto;margin:0;align-items:flex-start}
-#root main .m-route h3{font-size:16px;font-weight:700;margin:0 0 2px;color:#0f2a4a}
-#root main .m-route p{font-size:13px;color:#4a6079}
-#root main .m-route>div>span{font-size:12.5px;font-weight:600;background:none;padding:0}
-#root main .m-route>div:hover{background:#f2f8f6}
-#root main .m-route>div:hover>div:first-child{background:#0f2a4a;color:#fff}
-#root main .space-y-3>.justify-between>div>span.rounded-full{display:none}
-#root main .space-y-3>.justify-between h2{font-size:20px;font-weight:800}
-@media(min-width:760px){
-#root main .m-hero.max-w-md{padding:30px 32px}
-#root main .m-hero>.flex-col{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:24px;text-align:start}
-#root main .m-hero>.flex-col>div:first-child{margin:0}
-#root main .m-hero>.flex-col>h1{flex:1;margin:0}
-#root main .m-hero>.flex-col>div:last-child{flex-basis:100%;justify-content:flex-start;margin-top:18px}
-#root main .m-hero>button{right:auto;left:24px;top:24px}
-#root main .m-stats{grid-template-columns:repeat(4,1fr)}
-#root main .m-stats>div+div{border-inline-start:1px solid #e3edf0}
-}
-@media(max-width:759px){
-#root main .m-stats>div{padding:16px}
-#root main .m-stats>div:nth-child(even){border-inline-start:1px solid #e3edf0}
-#root main .m-stats>div:nth-child(n+3){border-top:1px solid #e3edf0}
-#root main .m-route>div{padding:14px 16px;gap:12px}
-#root main .m-route>div>span{max-width:34%;text-align:end;white-space:normal;font-size:12px}
-}
-#root main .m-hero .absolute.-bottom-2{display:none} /* the chip below already says it */
-#root main .m-stats>div>span{overflow:visible;font-size:12px}
-.m-login [class~="bg-white/95"]{background:#fff}
-/* red means an alert, so it is not the colour of the homework tab */
-body[data-view^="exams"] #root main{--color-rose-50:#eef5fb;--color-rose-100:#dbeaf5;--color-rose-200:#c3daec;--color-rose-300:#9bc0dd;--color-rose-400:#5e8fb8;--color-rose-500:#3b6d99;--color-rose-600:#1d4a75;--color-rose-700:#17406a;--color-rose-800:#12345a;--color-rose-900:#0f2a4a;--color-rose-950:#0b2038;}
+body.m-on,body.m-still{background:var(--sand)}
+.m-app #root>div,.m-login #root>div,.m-still #root>div{background:none}
+#root main{overflow:visible}
+#root [class*="shadow-"]{box-shadow:none}
+#root [class*="rounded-full"][class*="px-"]{border-radius:5px}
 #root .lucide-sparkles{display:none}
-#root main .m-route>div>span{overflow:visible}
-body.m-still,.m-still #root>div:has(main){background:#e6f1ef}
-.m-still *{animation:none!important}
+#root main .border-slate-200\/90,#root main .border-slate-200{border-color:#e2cfa8}
+#root main .border-slate-100{border-color:#ebe6da}
+
+/* ---------- header ---------- */
+#root>div>.bg-amber-500\/15{background:var(--sun);border:0;color:var(--ink)}
+#root header.sticky{backdrop-filter:none;background:#fff;border:0} /* the blur trapped the sign-out dialog inside the header */
+#root header .truncate{font-size:11px;letter-spacing:-.02em}
+#root header.sticky [class*="md:block"]{display:none}
+#root header.sticky button[class*="bg-emerald-600"]{background:var(--track)}
+#root header.sticky button[class*="bg-emerald-600"]:hover{background:var(--edge)}
+#root header.sticky button[class*="bg-slate-900"]{background:none;color:#3d5570}
+#root header.sticky button[class*="bg-slate-900"]:hover{background:#fdecef;color:#a3123a}
+@media(min-width:760px){#root header button,#root main button span{white-space:nowrap}}
+@media(max-width:759px){#root main .auto-rows-fr .truncate{white-space:normal}#root main .auto-rows-fr .line-clamp-1{-webkit-line-clamp:2}}
+
+/* ---------- home: the name painted on the track, the numbers on a bib, a lane for every service ---------- */
+body[data-home] #root main{max-width:1120px;padding-top:0}
+#root main .m-hero.max-w-md{max-width:none;width:100vw;margin-inline:calc(50% - 50vw);height:clamp(190px,18.3vw,360px);padding:0;border:0;border-radius:0;background:var(--track) url(../story/still/band.webp) center/cover;overflow:hidden}
+#root main .m-hero>.opacity-10,#root main .m-hero .mb-3,#root main .m-hero .absolute.-bottom-2{display:none}
+#root main .m-hero>.flex-col{position:absolute;inset:0;width:min(1120px,100%);margin:auto;padding:0 clamp(16px,2.4vw,32px);display:grid;grid-template-rows:82% 18%;align-items:center;justify-items:start;text-align:start}
+#root main .m-hero h1{font-family:Alexandria,Cairo,sans-serif;font-size:clamp(2.7rem,7vw,6.8rem);line-height:1.3;letter-spacing:-.035em;margin:0;color:#fff;white-space:nowrap}
+#root main .m-hero h1+div{flex-wrap:nowrap;justify-content:flex-start;gap:clamp(12px,2.4vw,32px)}
+#root main .m-hero h1+div>span{background:none;border:0;padding:0;font-size:clamp(.76rem,1.1vw,1.05rem);font-weight:600;color:#fff;white-space:nowrap}
+#root main .m-hero h1+div>span svg{display:none}
+#root main .m-hero>button{top:14px;right:auto;left:clamp(16px,2.4vw,32px);width:44px;height:44px;background:#fff;color:var(--ink);border:0;display:none}
+#root main .m-stats,#root main .m-route,#root main .space-y-3.max-w-2xl{max-width:none}
+#root main .m-stats{position:relative;background:#fff;border-radius:10px;gap:0;grid-auto-rows:auto;grid-template-columns:repeat(4,1fr);padding:8px 14px}
+#root main .m-stats::before,#root main .m-stats::after{content:"";position:absolute;inset:9px 9px auto;height:9px;background:radial-gradient(circle 4.5px,var(--sand) 96%,#0000) left/9px 9px no-repeat,radial-gradient(circle 4.5px,var(--sand) 96%,#0000) right/9px 9px no-repeat;pointer-events:none}
+#root main .m-stats::after{inset:auto 9px 9px}
+#root main .m-stats>div{min-height:0;border:0;border-radius:0;background:none;align-items:flex-start;text-align:start;padding:20px 22px;transform:none}
+#root main .m-stats>div>div:first-child{display:none}
+#root main .m-stats>div>div{align-items:flex-start;margin:0 0 4px}
+#root main .m-stats>div .line-clamp-1{font-size:13.5px;font-weight:500;color:#41566f;-webkit-line-clamp:2}
+#root main .m-stats>div .tabular-nums{font-size:clamp(1.9rem,4.1vw,3.2rem);font-weight:900;line-height:1.2;letter-spacing:-.03em;color:var(--ink)}
+#root main .m-stats>div .tabular-nums span{font-size:.45em;color:#5d7288}
+#root main .m-stats>div>span{background:none;padding:0;font-size:12.5px;font-weight:600;white-space:normal;overflow:visible}
+#root main .m-stats>div:hover .tabular-nums{color:var(--track)}
+#root main .m-stats .text-rose-700,#root main .m-stats .text-rose-600{color:#b3402a}
+#root main .space-y-3>.justify-between>div>span.rounded-full{display:none}
+#root main .space-y-3:has(>.m-route)>.justify-between{padding-bottom:12px}
+#root main .space-y-3>.justify-between h2{font-size:clamp(1.4rem,2.3vw,2rem);line-height:1.4}
+#root main .m-route{grid-template-columns:1fr;grid-auto-rows:auto;gap:0;background:var(--track);border-radius:0;width:100vw;margin-inline:calc(50% - 50vw);border-block:4px solid #fff;outline:14px solid var(--edge)}
+#root main .m-route>div{position:relative;flex-direction:row;min-height:0;gap:20px;padding:17px max(calc(50vw - 560px + 32px),16px);border:0;border-radius:0;background:none;color:#fff;text-align:start;transform:none;overflow:hidden;isolation:isolate}
+#root main .m-route>div+div{border-top:4px solid #fff}
+#root main .m-route>div::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--color-emerald-600);transform:translateX(101%);transition:transform .45s var(--out)}
+#root main .m-route>div>div:first-child{background:none;border:0;color:#fff;width:34px;height:34px;transform:none}
+#root main .m-route>div>div:first-child svg{color:inherit;width:28px;height:28px}
+#root main .m-route>div>div:nth-child(2){flex:1;width:auto;margin:0;align-items:flex-start}
+#root main .m-route h3{font-size:clamp(1.15rem,2.1vw,1.75rem);font-weight:900;line-height:1.4;margin:0;color:#fff}
+#root main .m-route p{font-size:14px;color:#e3effb}
+#root main .m-route>div>span{font-size:14px;font-weight:600;background:none;padding:0;color:#fff;overflow:visible}
+#root main .m-route>div>span:is(.text-rose-700,.text-rose-600,[class*="rose"]){color:var(--sun);font-weight:700}
+#root main .m-route>div:focus-visible{outline-offset:-6px}
+@media(hover:hover){#root main .m-route>div:hover::before{transform:none}}
+#root main .m-route>div:active::before{transform:none}
+#root main:has(.m-route){padding-bottom:46px}
+@media(max-width:759px){
+#root main .m-hero.max-w-md{height:190px;background-image:url(../story/still/band-m.webp)}
+#root main .m-hero>.flex-col{grid-template-rows:76% 24%}
+#root main .m-stats{grid-template-columns:1fr 1fr;padding:12px 8px}
+#root main .m-stats>div{padding:12px 14px}
+#root main .m-route>div{padding-block:14px;gap:14px}
+#root main .m-route p,#root main .m-route>div>span{font-size:12.5px}
+#root main .m-route>div>span{max-width:34%;text-align:end;white-space:normal}
+}
+
+/* ---------- sections ---------- */
+#root main :is([class*="bg-gradient-to"][class*="from-slate-9"],[class*="bg-gradient-to"][class*="from-blue-9"],[class*="bg-gradient-to"][class*="from-indigo-9"],[class*="bg-gradient-to"][class*="from-emerald-9"]):not(.m-hero){background:var(--edge)}
+/* a strip of track under the header, so every page still stands on the lap */
+body.m-app:not([data-home]) #root header.sticky{border-bottom:16px solid var(--track)}
+body.m-app:not([data-home]) #root header.sticky::after{content:"";position:absolute;inset:auto 0 -12px;height:8px;border-block:2px solid #fff}
+/* red means an alert, so it is not the colour of the homework tab */
+body[data-view^="exams"] #root main{--color-rose-50:#eaf3fc;--color-rose-100:#d5e7f8;--color-rose-200:#b3d2f0;--color-rose-300:#83b5e4;--color-rose-400:#4a8fd2;--color-rose-500:#2676c2;--color-rose-600:#1466b8;--color-rose-700:#0f559c;--color-rose-800:#0d4a8c;--color-rose-900:#0f2a4a;--color-rose-950:#0b2038;}
+
+/* the student card is the bib: one flat colour, four pin holes */
+@media screen{#root .print-card[class*="from-slate-9"]{--h:radial-gradient(circle 5px,#fff 94%,#0000);background:var(--h) left 7px top 7px/12px 12px no-repeat,var(--h) right 7px top 7px/12px 12px no-repeat,var(--h) left 7px bottom 7px/12px 12px no-repeat,var(--h) right 7px bottom 7px/12px 12px no-repeat,var(--edge);border:0}}
+
+/* ---------- sign in: the form stands on the infield ---------- */
+body.m-login{background:var(--grass) url(../story/still/d7.webp) center/max(128vw,190vh) auto no-repeat fixed}
+.m-login #root>div{padding-top:0}
+.m-login #root>div>.z-20{max-width:none;width:100vw;margin:0 calc(50% - 50vw)}
+.m-login #root>div>.z-20>div{background:var(--sun);border:0;color:var(--ink);border-radius:0;padding-block:6px;font-size:12px}
+.m-login #root header,.m-login #root footer{display:none}
+.m-login #root main{max-width:440px;padding-block:12px}
+.m-login #root main>.rounded-3xl{background:#fff;border:0;backdrop-filter:none;padding-top:76px;border-radius:10px 10px 0 0}
+.m-login #root main>.rounded-3xl>.absolute{height:56px;background:var(--track) radial-gradient(circle 5px,var(--grass) 96%,#0000) 0 0/0 0}
+.m-login #root main>.rounded-3xl>.absolute::after{content:"مسار";position:absolute;inset:0;display:grid;place-items:center;font:900 1.5rem/1 Kufam;color:#fff}
+.m-login #root main .w-14.h-14{display:none}
+.m-login #root main h1{color:var(--ink);font-size:1.45rem}
+.m-login #root main :is(p,label,.text-slate-400,.text-slate-500){color:#41566f}
+.m-login #root main .text-emerald-400{color:var(--color-emerald-700)}
+.m-login #root main .border-t{border-color:#d9e1ea}
+.m-login #root main button[type=button]{background:#fff;border:2px solid var(--ink);color:var(--ink)}
+.m-login #root main button[type=button]:hover{background:#eef3f8}
+.m-login #root main input{background:#f1f5f9;border:2px solid #cfdae6;color:var(--ink);font-size:16px}
+.m-login #root main input:focus{border-color:var(--track)}
+.m-login #root main button[type=submit]{background:var(--sun);color:var(--ink);font-size:1.12rem;font-weight:800;min-height:54px}
+.m-login #root main button[type=submit]:hover{background:#ffd36b}
+.m-login #root main>div:last-child{margin:0;padding:0 20px 24px;background:#fff;color:#41566f;border-radius:0 0 10px 10px}
+@media(max-width:759px){body.m-login{background-image:url(../story/still/m7.webp);background-size:cover}}
+
+/* ---------- motion ---------- */
+.m-on .animate-masar-page,.m-on [class*="animate-card-"],.m-on .animate-in{animation:none}
+.m-still *{animation:none!important;transition:none!important}
+#m-sweep{position:fixed;inset:0;z-index:60;display:grid;grid-template-rows:repeat(5,1fr);pointer-events:none;visibility:hidden}
+#m-sweep i{background:var(--track);border-bottom:4px solid #fff;transform:translateX(101%)}
+#m-sweep i:nth-child(1){background:var(--edge)}#m-sweep i:last-child{border:0}
+@media print{#m-sweep{display:none}}
